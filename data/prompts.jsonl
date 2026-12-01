@@ -1,0 +1,3 @@
+{"id":"reproducibility","prompt":"In three sentences, explain why reproducibility matters in computational research."}
+{"id":"data_quality","prompt":"List three checks to perform before analyzing a new environmental dataset. Give one sentence for each."}
+{"id":"uncertainty","prompt":"A study finds a correlation between two variables. Explain two reasons why that does not establish causation."}

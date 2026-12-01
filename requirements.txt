@@ -1,0 +1,4 @@
+# Instructor must pin and validate a GPU-compatible environment at each site.
+torch>=2.4
+transformers>=4.45,<5
+safetensors>=0.4
