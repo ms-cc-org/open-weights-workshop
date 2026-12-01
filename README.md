@@ -40,12 +40,11 @@ If queues do not start in time, use the instructor's previously captured outputs
 
 Default model: `Qwen/Qwen2.5-1.5B-Instruct`, a small instruction model. It is **1.5 billion parameters**, not a 1.5-billion-token context window. Check the model card and license before use. The model is downloaded from Hugging Face and is not included; network access, storage, package availability and CUDA/PyTorch compatibility must be confirmed on each system. The scripts execute local inference in a job; they do not deploy a public or persistent API service.
 
-Bridges-2 and Delta instructions are initial examples. **“Delta 2” needs confirmation:** NCSA Delta and DeltaAI are distinct resources with distinct accounts and queues; this draft uses Delta, not DeltaAI. Verify the exact allocation and site policy before use.
+Bridges-2 and Delta instructions are initial examples. 
 
 ## Sources
 
 - [Bridges-2 user guide](https://www.psc.edu/resources/bridges-2/user-guide/)
 - [NCSA Delta running jobs](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/running_jobs.html)
-- [NCSA DeltaAI running jobs](https://docs.ncsa.illinois.edu/systems/deltaai/en/latest/user-guide/running-jobs.html)
 - [Qwen2.5-1.5B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
 - [ACCESS allocations](https://allocations.access-ci.org/)
