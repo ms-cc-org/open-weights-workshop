@@ -1,1 +1,1 @@
-Local benchmark outputs are ignored by Git. Share only reviewed, non-sensitive sample outputs intentionally.
+Local benchmark outputs in this folder are ignored by Git. `results/samples/` holds instructor-reviewed reference outputs for the no-GPU fallback; add files there only after checking they contain no usernames, hostnames, private paths or sensitive data (each record includes a `hostname` field).

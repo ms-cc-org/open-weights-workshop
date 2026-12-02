@@ -4,10 +4,10 @@ These examples require validation against your allocation, current site document
 
 ## Bridges-2
 
-An active Bridges-2 GPU allocation and PSC account are required. Once connected, request a single shared GPU for a short test (replace the GPU type and account as appropriate):
+An active Bridges-2 GPU allocation and PSC account are required. `projects` lists your allocations and remaining balance. Once connected, request a single shared GPU for a short test (replace the GPU type and account as appropriate; `-A` is needed if you belong to more than one allocation):
 
 ```bash
-interact -p GPU-shared --gres=gpu:v100-32:1 -t 01:00:00
+interact -p GPU-shared --gres=gpu:v100-32:1 -t 01:00:00 -A ACCOUNT
 ```
 
 This waits in a queue. When the prompt changes to a compute node, run `nvidia-smi`. Check the site guide for account flags and other GPU types. Exit the interactive shell promptly to release resources. For batch use, see `slurm/bridges2.sbatch`.
@@ -17,21 +17,42 @@ This waits in a queue. When the prompt changes to a compute node, run `nvidia-sm
 An active Delta GPU allocation and NCSA account are required. `accounts` lists available project accounts. Replace `ACCOUNT` with your project account:
 
 ```bash
-srun -A ACCOUNT --partition=gpuA100x4 --nodes=1 --ntasks=1 \
-  --cpus-per-task=4 --gpus=1 --mem=16g --time=01:00:00 --pty /bin/bash
+srun --account=ACCOUNT --partition=gpuA100x4-interactive --nodes=1 --ntasks=1 \
+  --cpus-per-task=4 --gpus-per-node=1 --mem=16g --time=01:00:00 --pty /bin/bash
 ```
 
-This queues until resources are available. Check `nvidia-smi` on the compute node. `gpuA100x4-interactive` has different time and charging policies. DeltaAI is a different system and this command is not a DeltaAI recipe. See `slurm/delta.sbatch` for a batch example.
+This queues until resources are available. Check `nvidia-smi` on the compute node. `gpuA100x4-interactive` usually starts sooner but has a shorter time limit and different charging policies than `gpuA100x4`; the facilitator will say which to use. DeltaAI is a different system and this command is not a DeltaAI recipe. See `slurm/delta.sbatch` for a batch example.
 
 ## Software and model setup
 
-Obtain site-specific Python/PyTorch module or container instructions from the facilitator. Once you have a working NVIDIA-compatible PyTorch environment, install compatible versions of the packages in `requirements.txt` into an isolated environment. Example (only when the site permits pip installation and outbound access):
+Obtain site-specific Python/PyTorch module or container instructions from the facilitator. Once you have a working NVIDIA-compatible PyTorch environment, install the pinned packages in `requirements.txt` into an isolated environment in project storage (home directories are small). Example (only when the site permits pip installation and outbound access):
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+module load PYTHON_MODULE            # find with: module spider python
+python -m venv PROJECT_STORAGE/ow-env
+source PROJECT_STORAGE/ow-env/bin/activate
 python -m pip install -r requirements.txt
-python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
+python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_arch_list())'
 ```
 
-A Python environment alone does not guarantee a compatible GPU driver or CUDA build. Package installation and model download may be blocked on compute nodes. If so, follow site guidance to stage the environment and model in accessible storage before the job; set `HF_HOME` to an approved filesystem with sufficient space. Verify the staged model with `HF_HUB_OFFLINE=1`. Avoid dozens of simultaneous downloads by coordinating an approved cache strategy with the site. Model weights should not be committed to Git.
+A Python environment alone does not guarantee a compatible GPU driver or CUDA build. On a GPU node, `torch.cuda.is_available()` must print `True` and the architecture list must include the GPU: `sm_70` for V100 (Bridges-2), `sm_80` for A100 (Delta). Recent default PyTorch wheels may omit older GPUs such as V100; if `sm_70` is missing, install a PyTorch build for an older CUDA from the PyTorch index or use the site's PyTorch module.
+
+### Staging the model
+
+The model (`Qwen/Qwen2.5-1.5B-Instruct`, about 3 GB) is downloaded once by the facilitator, before the workshop, into shared project storage, from a login or data-transfer node where outbound access is permitted:
+
+```bash
+export HF_HOME=PROJECT_STORAGE/hf-cache
+hf download Qwen/Qwen2.5-1.5B-Instruct     # older huggingface_hub: huggingface-cli download ...
+chmod -R g+rX "$HF_HOME"                   # let project members read it
+```
+
+Participants then point at the staged copy inside their GPU job and work offline:
+
+```bash
+export HF_HOME=PROJECT_STORAGE/hf-cache
+export HF_HUB_OFFLINE=1
+python scripts/run_inference.py --prompt 'Say hi.'
+```
+
+Package installation and model download may be blocked on compute nodes, and dozens of simultaneous downloads should be avoided, so coordinate the cache location with the site. `HF_HUB_OFFLINE=1` makes a missing model fail immediately instead of trying the network. Model weights should not be committed to Git.
