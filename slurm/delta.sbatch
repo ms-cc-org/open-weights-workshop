@@ -13,9 +13,9 @@ set -euo pipefail
 # Delta requires an account; list yours with: accounts
 
 # ---- Edit these for your site; see docs/systems.md ----
-PYTHON_MODULE="<python-module>"                 # find with: module spider python
-WORKSHOP_ENV="<project-storage>/ow-env"         # venv created in docs/systems.md
-export HF_HOME="<project-storage>/hf-cache"     # staged model location
+PYTHON_MODULE="python/3.13.5-gcc13.3.1"         # Delta site Python; find with: module spider python
+WORKSHOP_ENV="/projects/bhht/pnara/open-weights/ow-env"   # shared venv (docs/systems.md)
+export HF_HOME="/projects/bhht/pnara/open-weights/hf-cache"  # staged model location
 # --------------------------------------------------------
 if [[ "$PYTHON_MODULE$WORKSHOP_ENV$HF_HOME" == *"<"* ]]; then
   echo "Edit the placeholder paths at the top of slurm/delta.sbatch first." >&2
@@ -26,6 +26,7 @@ module purge
 module load "$PYTHON_MODULE"
 source "$WORKSHOP_ENV/bin/activate"
 export HF_HUB_OFFLINE=1   # the model must already be staged; never download inside the job
+export TRITON_DEFAULT_FP_FUSION=1   # keep current Triton behavior and silence its deprecation warning
 
 hostname
 nvidia-smi
