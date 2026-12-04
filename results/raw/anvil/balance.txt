@@ -1,0 +1,7 @@
+
+Allocation     Type    SU Limit    SU Usage   SU Usage  SU Balance
+Account                           (account)     (user)            
+=============  ====  ==========  ========== ==========  ==========
+cis260907-gpu   GPU       100.0         1.4        0.2        98.6
+tra250005-ai     AI       250.0         0.0        0.0       250.0
+

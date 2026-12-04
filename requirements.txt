@@ -1,4 +1,5 @@
-# Instructor must pin and validate a GPU-compatible environment at each site.
-torch>=2.4
-transformers>=4.45,<5
-safetensors>=0.4
+
+torch==2.15.0
+transformers==4.57.6    # scripts use dtype fro pretrained models, needs transformers>=4.56
+safetensors==0.8.0
+huggingface_hub[cli]==0.36.2   # provides the `hf download` command for model staging

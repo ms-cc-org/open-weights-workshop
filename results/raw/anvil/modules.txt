@@ -1,0 +1,9 @@
+
+Currently Loaded Modules:
+  1) gmp/6.2.1   2) mpfr/4.0.2   3) mpc/1.1.0   4) zlib/1.2.11   5) gcc/11.2.0   6) libfabric/1.12.0   7) numactl/2.0.14   8) openmpi/4.0.6   9) xalt/2.10.45 (S)  10) modtree/cpu
+
+  Where:
+   S:  Module is Sticky, requires --force to unload or purge
+
+ 
+

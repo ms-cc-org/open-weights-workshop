@@ -1,0 +1,67 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) xalt/2.10.45
+g014.anvil.rcac.purdue.edu
+Thu Dec  3 17:32:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:01:00.0 Off |                    0 |
+| N/A   37C    P0             51W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.8.0+cu128 12.8 True ['sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+reproducibility [1/3]: 43.48 tokens/s
+reproducibility [2/3]: 43.47 tokens/s
+reproducibility [3/3]: 43.43 tokens/s
+data_quality [1/3]: 43.35 tokens/s
+data_quality [2/3]: 43.48 tokens/s
+data_quality [3/3]: 43.40 tokens/s
+uncertainty [1/3]: 43.48 tokens/s
+uncertainty [2/3]: 43.49 tokens/s
+uncertainty [3/3]: 43.51 tokens/s
+Saved 9 records to results/delta-22542420-64.jsonl
+reproducibility [1/3]: 43.37 tokens/s
+reproducibility [2/3]: 43.35 tokens/s
+reproducibility [3/3]: 43.51 tokens/s
+data_quality [1/3]: 43.55 tokens/s
+data_quality [2/3]: 43.51 tokens/s
+data_quality [3/3]: 43.58 tokens/s
+uncertainty [1/3]: 43.39 tokens/s
+uncertainty [2/3]: 43.32 tokens/s
+uncertainty [3/3]: 43.39 tokens/s
+Saved 9 records to results/delta-22542420-128.jsonl
+reproducibility [1/3]: 43.97 tokens/s
+reproducibility [2/3]: 43.86 tokens/s
+reproducibility [3/3]: 43.90 tokens/s
+data_quality [1/3]: 43.86 tokens/s
+data_quality [2/3]: 43.89 tokens/s
+data_quality [3/3]: 43.81 tokens/s
+uncertainty [1/3]: 43.64 tokens/s
+uncertainty [2/3]: 43.77 tokens/s
+uncertainty [3/3]: 43.77 tokens/s
+Saved 9 records to results/delta-22542420-128-bf16.jsonl
+| Run | Prompt | GPU | dtype | sampling | max_new_tokens | generated tokens | mean tok/s | stdev tok/s | repeats |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| delta-22542420-64.jsonl | reproducibility | NVIDIA A100-SXM4-40GB | float16 | greedy | 64 | 64 | 43.46 | 0.03 | 3 |
+| delta-22542420-64.jsonl | data_quality | NVIDIA A100-SXM4-40GB | float16 | greedy | 64 | 64 | 43.41 | 0.07 | 3 |
+| delta-22542420-64.jsonl | uncertainty | NVIDIA A100-SXM4-40GB | float16 | greedy | 64 | 64 | 43.49 | 0.02 | 3 |
+| delta-22542420-128.jsonl | reproducibility | NVIDIA A100-SXM4-40GB | float16 | greedy | 128 | 104 | 43.41 | 0.09 | 3 |
+| delta-22542420-128.jsonl | data_quality | NVIDIA A100-SXM4-40GB | float16 | greedy | 128 | 67 | 43.55 | 0.03 | 3 |
+| delta-22542420-128.jsonl | uncertainty | NVIDIA A100-SXM4-40GB | float16 | greedy | 128 | 128 | 43.37 | 0.04 | 3 |
+| delta-22542420-128-bf16.jsonl | reproducibility | NVIDIA A100-SXM4-40GB | bfloat16 | greedy | 128 | 75 | 43.91 | 0.05 | 3 |
+| delta-22542420-128-bf16.jsonl | data_quality | NVIDIA A100-SXM4-40GB | bfloat16 | greedy | 128 | 72 | 43.85 | 0.04 | 3 |
+| delta-22542420-128-bf16.jsonl | uncertainty | NVIDIA A100-SXM4-40GB | bfloat16 | greedy | 128 | 128 | 43.73 | 0.07 | 3 |

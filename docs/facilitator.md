@@ -21,6 +21,8 @@ Show the precise participant journey: sign-in and account selection; scheduler r
 
 ## Capacity worksheet
 
+Measure first: record job wall time (`sacct -j JOBID --format=JobID,Elapsed,State`), `peak_gpu_memory_gb` from the benchmark output, and SUs charged (`projects` on Bridges-2, `accounts` on Delta, before and after a test job).
+
 Example only: 40 simultaneous participants × 1 GPU × 1.5 hours = 60 GPU-hours for the live portion. Add rehearsals, preparation and contingency separately. This does not establish that 40 GPUs are available simultaneously, that all users are authorized, or that 60 GPU-hours equals billed service units. Obtain site-specific accounting and feasibility confirmation.
 
 ## Verification log

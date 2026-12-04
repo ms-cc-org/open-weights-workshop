@@ -1,6 +1,6 @@
 # Open-Weight Language Models on ACCESS HPC Resources
 
-A hands-on workshop for researchers on running, benchmarking, and evaluating an open-weight language model using GPU resources on Bridges-2 and NCSA Delta. **Draft for instructor testing; not yet validated on either system.**
+A hands-on workshop for researchers on running, benchmarking, and evaluating an open-weight language model using GPU resources on Bridges-2 and NCSA Delta. **Draft for instructor testing.** Validation on Bridges-2 and Delta is in progress. See the verification log in [facilitator plan](docs/facilitator.md).
 
 ## What you will learn
 
@@ -32,7 +32,7 @@ If queues do not start in time, use the instructor's previously captured outputs
 
 1. Read [participant guide](docs/participant-guide.md) and [system setup](docs/systems.md).
 2. In an authorized GPU job, install dependencies in a site-supported environment and run `python scripts/run_inference.py --prompt 'Explain reproducibility in research in two sentences.'`.
-3. Run the benchmark: `python scripts/benchmark.py --prompts data/prompts.jsonl --output results/run.jsonl`.
+3. Run the benchmark and summarize it: `python scripts/benchmark.py --prompts data/prompts.jsonl --output results/run.jsonl`, then `python scripts/summarize.py results/run.jsonl --rubric results/eval.csv`.
 4. Review generated answers using [evaluation guide](docs/evaluation.md). Never put sensitive or restricted data in workshop prompts.
 5. See [facilitator plan](docs/facilitator.md) for prerequisites, division of work, capacity and readiness checks.
 
