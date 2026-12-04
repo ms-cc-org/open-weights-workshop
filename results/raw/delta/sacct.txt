@@ -1,0 +1,11 @@
+          JobID              JobName              Partition              Submit               Start                 End    Elapsed      State                                                    AllocTRES 
+--------------- -------------------- ---------------------- ------------------- ------------------- ------------------- ---------- ---------- ------------------------------------------------------------ 
+       24198625                 bash   gpuA40x4-interactive 2026-11-19T09:18:55 2026-11-19T09:18:59 2026-11-19T09:19:29   00:00:30  COMPLETED                 billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1 
+24198625.extern               extern                        2026-11-19T09:18:59 2026-11-19T09:18:59 2026-11-19T09:19:29   00:00:30  COMPLETED                 billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1 
+     24198625.0                 bash                        2026-11-19T09:19:08 2026-11-19T09:19:08 2026-11-19T09:19:29   00:00:21  COMPLETED                              cpu=4,gres/gpu=1,mem=16G,node=1 
+       24906790                 bash  gpuA100x4-interactive 2026-12-03T14:50:38 2026-12-03T14:50:41 2026-12-03T15:02:56   00:12:15  COMPLETED                 billing=2000,cpu=4,gres/gpu=1,mem=16G,node=1 
+24906790.extern               extern                        2026-12-03T14:50:41 2026-12-03T14:50:41 2026-12-03T15:02:56   00:12:15  COMPLETED                 billing=2000,cpu=4,gres/gpu=1,mem=16G,node=1 
+     24906790.0                 bash                        2026-12-03T14:50:48 2026-12-03T14:50:48 2026-12-03T15:02:56   00:12:08  COMPLETED                              cpu=4,gres/gpu=1,mem=16G,node=1 
+       24907282          openweights              gpuA100x4 2026-12-03T15:17:43 2026-12-04T07:02:08 2026-12-04T07:02:13   00:00:05     FAILED                 billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1 
+ 24907282.batch                batch                        2026-12-04T07:02:08 2026-12-04T07:02:08 2026-12-04T07:02:13   00:00:05     FAILED                              cpu=4,gres/gpu=1,mem=16G,node=1 
+24907282.extern               extern                        2026-12-04T07:02:08 2026-12-04T07:02:08 2026-12-04T07:02:13   00:00:05  COMPLETED                 billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1 
