@@ -23,6 +23,16 @@ srun --account=ACCOUNT --partition=gpuA100x4-interactive --nodes=1 --ntasks=1 \
 
 This queues until resources are available. Check `nvidia-smi` on the compute node. `gpuA100x4-interactive` usually starts sooner but has a shorter time limit and different charging policies than `gpuA100x4`; the facilitator will say which to use. DeltaAI is a different system and this command is not a DeltaAI recipe. See `slurm/delta.sbatch` for a batch example.
 
+## Purdue Anvil
+
+An active Anvil GPU allocation is required. Your Anvil username is your ACCESS ID with an `x-` prefix (`ssh x-USERNAME@anvil.rcac.purdue.edu`). `mybalance` lists your allocations. Replace `ACCOUNT` with that GPU allocation name:
+
+```bash
+sinteractive -p gpu-debug -A ACCOUNT -N 1 -n 4 --gpus-per-node=1 -t 00:30:00
+```
+
+This queues until resources are available. Check `nvidia-smi` on the compute node. `gpu-debug` is for short tests (30-minute limit, at most 2 GPUs per job) and usually starts sooner. For longer sessions use `-p gpu` with a longer `-t` (maximum 48 hours); expect longer waits. GPU nodes have 4 A100s each. Jobs are charged per GPU-hour, so exit as soon as you finish. Site GPU modules such as CUDA appear only after `module load modtree/gpu`; the pip-installed PyTorch in the workshop venv bundles its own CUDA and does not need them. See `slurm/anvil.sbatch` for a batch example.
+
 ## Software and model setup
 
 Obtain site-specific Python/PyTorch module or container instructions from the facilitator. Once you have a working NVIDIA-compatible PyTorch environment, install the pinned packages in `requirements.txt` into an isolated environment in project storage (home directories are small). Example (only when the site permits pip installation and outbound access):
@@ -35,7 +45,7 @@ python -m pip install -r requirements.txt
 python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_arch_list())'
 ```
 
-A Python environment alone does not guarantee a compatible GPU driver or CUDA build. On a GPU node, `torch.cuda.is_available()` must print `True` and the architecture list must include the GPU: `sm_70` for V100 (Bridges-2), `sm_80` for A100 (Delta). Recent default PyTorch wheels may omit older GPUs such as V100; if `sm_70` is missing, install a PyTorch build for an older CUDA from the PyTorch index or use the site's PyTorch module.
+A Python environment alone does not guarantee a compatible GPU driver or CUDA build. On a GPU node, `torch.cuda.is_available()` must print `True` and the architecture list must include the GPU: `sm_70` for V100 (Bridges-2), `sm_80` for A100 (Delta, Anvil). Recent default PyTorch wheels may omit older GPUs such as V100; if `sm_70` is missing, install a PyTorch build for an older CUDA from the PyTorch index or use the site's PyTorch module.
 
 ### Staging the model
 
