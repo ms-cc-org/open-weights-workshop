@@ -9,13 +9,13 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=delta-%j.out
 set -euo pipefail
-# Submit from repository root: sbatch --account=YOUR_ACCOUNT slurm/delta.sbatch
+# Submit from repository root: sbatch --account=<ACCOUNT> slurm/delta.sbatch
 # Delta requires an account; list yours with: accounts
 
-# ---- Edit these for your site; see docs/systems.md ----
-PYTHON_MODULE="python/3.13.5-gcc13.3.1"         # Delta site Python; find with: module spider python
-WORKSHOP_ENV="/projects/bhht/pnara/open-weights/ow-env"   # shared venv (docs/systems.md)
-export HF_HOME="/projects/bhht/pnara/open-weights/hf-cache"  # staged model location
+# ---- Edit these for your site; see docs/setup-delta.md step 6 ----
+PYTHON_MODULE="<PYTHON_MODULE>"                # validated: python/3.13.5-gcc13.3.1; find with: module spider python
+WORKSHOP_ENV="/projects/<PROJECT>/<NCSA_USERNAME>/open-weights/ow-env"        # venv from docs/setup-delta.md step 3
+export HF_HOME="/projects/<PROJECT>/<NCSA_USERNAME>/open-weights/hf-cache"    # staged model location
 # --------------------------------------------------------
 if [[ "$PYTHON_MODULE$WORKSHOP_ENV$HF_HOME" == *"<"* ]]; then
   echo "Edit the placeholder paths at the top of slurm/delta.sbatch first." >&2

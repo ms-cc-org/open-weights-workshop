@@ -1,5 +1,5 @@
-
-torch==2.15.0
-transformers==4.57.6    # scripts use dtype fro pretrained models, needs transformers>=4.56
-safetensors==0.8.0
+# One set of pins for every site. Validated 2026-12-03 on Anvil (A100, python/3.9.5); needs Python >= 3.9.
+torch==2.8.0                   # the cu128 build lists sm_70 (V100) and sm_80 (A100)
+transformers==4.57.6           # scripts use dtype for pretrained models, needs transformers>=4.56
+safetensors==0.7.0
 huggingface_hub[cli]==0.36.2   # provides the `hf download` command for model staging

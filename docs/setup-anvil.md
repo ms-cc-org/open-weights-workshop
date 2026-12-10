@@ -9,6 +9,7 @@ Replace every value in `<ANGLE_BRACKETS>` with your own, and remove the brackets
 | `<ACCESS_USERNAME>` | Your ACCESS ID. On Anvil your login is `x-<ACCESS_USERNAME>` | ACCESS profile; `whoami` after you log in |
 | `<ALLOCATION>` | Your allocation code, e.g. `abc123456` | `mybalance` (step 1) |
 | `<GPU_ACCOUNT>` | The GPU account to charge, usually `<ALLOCATION>-gpu` | `mybalance` (step 1) |
+| `<PYTHON_MODULE>` | The site Python module. Validated: `python/3.9.5` | `module spider python` (step 2) |
 
 Use the account ending in `-gpu`. An account ending in `-ai` is for Anvil's separate AI (H100) partition, and a CPU account rejects GPU jobs.
 
@@ -30,7 +31,7 @@ Keep the model and environment in project storage, not your home directory:
 export PS=/anvil/projects/x-<ALLOCATION>/$USER/open-weights
 mkdir -p "$PS"
 cd "$PS"
-git clone https://github.com/ms-cc-org/open-weights-workshop.git
+git clone -b technical-validation https://github.com/ms-cc-org/open-weights-workshop.git   # development branch, until merged into main
 cd open-weights-workshop
 tmux new -s ow                          # protects long steps from disconnects; see setup-delta.md step 2
 ```
@@ -39,13 +40,13 @@ tmux new -s ow                          # protects long steps from disconnects; 
 
 ```bash
 module purge
-module spider python                    # lists Python versions; prefer one >= 3.10
-module load python/3.9.5                # validated; if you load >= 3.10, use requirements.txt below instead
+module spider python                    # lists Python versions
+module load <PYTHON_MODULE>             # validated: python/3.9.5
 which python; python --version
 python -m venv "$PS/ow-env"
 source "$PS/ow-env/bin/activate"
 python -m pip install --upgrade pip
-python -m pip install -r requirements-anvil.txt
+python -m pip install -r requirements.txt
 python -c 'import torch, transformers; print(torch.__version__, torch.version.cuda, torch.cuda.get_arch_list(), transformers.__version__)'
 ```
 
@@ -81,9 +82,9 @@ On the compute node:
 hostname; nvidia-smi
 export PS=/anvil/projects/x-<ALLOCATION>/$USER/open-weights
 cd "$PS/open-weights-workshop"
-module purge; module load python/3.9.5
+module purge; module load <PYTHON_MODULE>
 source "$PS/ow-env/bin/activate"
-export HF_HOME="$PS/hf-cache" HF_HUB_OFFLINE=1
+export HF_HOME="$PS/hf-cache" HF_HUB_OFFLINE=1   # or the shared HF_HOME your facilitator gave you
 python -c 'import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))'
 ```
 
@@ -94,7 +95,7 @@ python -c 'import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 Edit the three lines between the `Edit these` markers in `slurm/anvil.sbatch` (`nano slurm/anvil.sbatch`):
 
 ```bash
-PYTHON_MODULE="python/3.9.5"
+PYTHON_MODULE="<PYTHON_MODULE>"
 WORKSHOP_ENV="/anvil/projects/x-<ALLOCATION>/x-<ACCESS_USERNAME>/open-weights/ow-env"
 export HF_HOME="/anvil/projects/x-<ALLOCATION>/x-<ACCESS_USERNAME>/open-weights/hf-cache"
 ```

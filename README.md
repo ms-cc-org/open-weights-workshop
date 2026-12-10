@@ -1,6 +1,14 @@
 # Open-Weight Language Models on ACCESS HPC Resources
 
-A hands-on workshop for researchers on running, benchmarking, and evaluating an open-weight language model using GPU resources on Bridges-2 and NCSA Delta. **Draft for instructor testing.** Validation on Bridges-2 and Delta is in progress. See the verification log in [facilitator plan](docs/facilitator.md).
+A hands-on workshop for researchers on running, benchmarking, and evaluating an open-weight language model using GPU resources on NCSA Delta, Purdue Anvil and PSC Bridges-2.
+
+**Status:** the full workflow (environment, model download, GPU inference, benchmarks, evaluation sheet) has been tested on **Delta** and **Anvil** (A100-40GB, 2026-12-03) and can be executed by following the step-by-step guides below. Bridges-2 is not yet tested. See the verification log in the [facilitator plan](docs/facilitator.md).
+
+**Development branch:** `technical-validation` is the branch currently in development and holds the tested guides and scripts. Until it is merged into `main`, clone it explicitly:
+
+```bash
+git clone -b technical-validation https://github.com/ms-cc-org/open-weights-workshop.git
+```
 
 ## What you will learn
 
@@ -14,7 +22,7 @@ By the end, participants should be able to:
 
 ## Workshop at a glance
 
-Designed for a 3-hour facilitated session. Participants need basic shell/Python familiarity, an ACCESS account, system access, and an approved GPU allocation or approved workshop arrangement. Queue wait times and individual onboarding can be significant. Confirm a reservation or prepared fallback before promising hands-on GPU access to everyone.
+Designed for a 3-hour facilitated session. No prior HPC or Python experience is assumed: the setup guides give every command and what you should see. Participants need an ACCESS account, system access, and an approved GPU allocation or approved workshop arrangement. Queue wait times and individual onboarding can be significant. Confirm a reservation or prepared fallback before promising hands-on GPU access to everyone.
 
 | Time | Activity | Evidence |
 |---|---|---|
@@ -30,21 +38,24 @@ If queues do not start in time, use the instructor's previously captured outputs
 
 ## Start here
 
-1. Read [participant guide](docs/participant-guide.md) and [system setup](docs/systems.md).
-2. In an authorized GPU job, install dependencies in a site-supported environment and run `python scripts/run_inference.py --prompt 'Explain reproducibility in research in two sentences.'`.
-3. Run the benchmark and summarize it: `python scripts/benchmark.py --prompts data/prompts.jsonl --output results/run.jsonl`, then `python scripts/summarize.py results/run.jsonl --rubric results/eval.csv`.
-4. Review generated answers using [evaluation guide](docs/evaluation.md). Never put sensitive or restricted data in workshop prompts.
-5. See [facilitator plan](docs/facilitator.md) for prerequisites, division of work, capacity and readiness checks.
+1. Follow the step-by-step guide for your system: [NCSA Delta](docs/setup-delta.md) or [Purdue Anvil](docs/setup-anvil.md). Each covers logging in, building the Python environment from `requirements.txt`, downloading the model, and running on a GPU interactively and as a batch job. For Bridges-2 and general notes, see [system setup](docs/systems.md).
+2. Work through the exercises in the [participant guide](docs/participant-guide.md): a first answer with `scripts/run_inference.py`, two benchmark runs with `scripts/benchmark.py`, and an evaluation sheet with `scripts/summarize.py --rubric results/eval.csv`.
+3. Score the answers using the [evaluation guide](docs/evaluation.md), which includes a worked example from the validation runs. Never put sensitive or restricted data in workshop prompts.
+4. If something goes wrong, check [troubleshooting](docs/troubleshooting.md).
+5. Facilitators: see the [facilitator plan](docs/facilitator.md) for prerequisites, division of work, capacity and readiness checks.
+
+Before running a batch job, replace the `<ANGLE_BRACKET>` placeholders between the `Edit these` markers in the `slurm/*.sbatch` file (`<PYTHON_MODULE>`, and the paths for `WORKSHOP_ENV` and `HF_HOME`). The job stops with a message if any are left.
 
 ## Design and status
 
 Default model: `Qwen/Qwen2.5-1.5B-Instruct`, a small instruction model. It is **1.5 billion parameters**, not a 1.5-billion-token context window. Check the model card and license before use. The model is downloaded from Hugging Face and is not included; network access, storage, package availability and CUDA/PyTorch compatibility must be confirmed on each system. The scripts execute local inference in a job; they do not deploy a public or persistent API service.
 
-Bridges-2 and Delta instructions are initial examples. 
+One `requirements.txt` is used on every site (torch 2.8.0, transformers 4.57.6). Delta and Anvil instructions are tested; Bridges-2 instructions are initial examples.
 
 ## Sources
 
 - [Bridges-2 user guide](https://www.psc.edu/resources/bridges-2/user-guide/)
 - [NCSA Delta running jobs](https://docs.ncsa.illinois.edu/systems/delta/en/latest/user_guide/running_jobs.html)
+- [Purdue Anvil user guide](https://www.rcac.purdue.edu/knowledge/anvil)
 - [Qwen2.5-1.5B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
 - [ACCESS allocations](https://allocations.access-ci.org/)

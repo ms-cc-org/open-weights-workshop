@@ -7,7 +7,15 @@ Confirm your ACCESS ID, the specific system account, project membership, multifa
 ## During the workshop
 
 1. Sign in, locate the workshop files and obtain a GPU compute session as instructed in `docs/systems.md`. Check `nvidia-smi`.
-2. Activate the tested Python environment, point at the staged model (`export HF_HOME=...` and `export HF_HUB_OFFLINE=1`) and run a short prompt with `scripts/run_inference.py --prompt '...'`. Notice the model ID, device, dtype and output.
+2. Load Python, activate the tested environment and point at the staged model. Replace the `<ANGLE_BRACKETS>` values with the ones from your [Delta](setup-delta.md) or [Anvil](setup-anvil.md) setup, or the shared paths your facilitator gives you:
+   ```bash
+   module load <PYTHON_MODULE>             # e.g. python/3.13.5-gcc13.3.1 on Delta, python/3.9.5 on Anvil
+   source <WORKSHOP_ENV>/bin/activate      # the ow-env folder built during setup
+   export HF_HOME=<HF_HOME>                # the hf-cache folder holding the downloaded model
+   export HF_HUB_OFFLINE=1
+   python scripts/run_inference.py --prompt 'Explain reproducibility in research in two sentences.'
+   ```
+   Notice the model ID, device, dtype and output.
 3. Run the benchmark twice, changing one setting, and save to two different output paths:
    ```bash
    python scripts/benchmark.py --prompts data/prompts.jsonl --max-new-tokens 64  --output results/run-64.jsonl

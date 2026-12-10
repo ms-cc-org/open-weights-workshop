@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import statistics
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,11 +33,16 @@ def main():
             print(f"| {Path(run).name} | {prompt_id} | {first['gpu']} | {first['dtype']} | {sampling} | "
                   f"{first['max_new_tokens']} | {first['generated_tokens']} | "
                   f"{statistics.mean(speeds):.2f} | {stdev:.2f} | {len(records)} |")
-            sheet.append({"run": Path(run).name, "prompt_id": prompt_id,
-                          "settings": f"{first['model']} {first['dtype']} {sampling} "
-                                      f"max_new_tokens={first['max_new_tokens']}",
-                          "response": first["response"], "correctness_0_2": "", "completeness_0_2": "",
-                          "follows_instruction_0_2": "", "unsupported_claims": "", "notes": ""})
+            # Greedy repeats are identical, so one row covers them; sampled repeats differ, so score each one.
+            for r in records if first.get("do_sample") else [first]:
+                sheet.append({"run": Path(run).name, "prompt_id": prompt_id,
+                              "sample": r["repeat"] + 1 if first.get("do_sample") else "all",
+                              "settings": f"{first['model']} {first['dtype']} {sampling} "
+                                          f"max_new_tokens={first['max_new_tokens']}",
+                              "response": r["response"], "correctness_0_2": "", "completeness_0_2": "",
+                              "follows_instruction_0_2": "", "unsupported_claims": "", "notes": ""})
+    if not sheet:
+        sys.exit("No benchmark records found in: " + ", ".join(args.runs))
     if args.rubric:
         with open(args.rubric, "w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=list(sheet[0]))

@@ -6,12 +6,12 @@
 #SBATCH --output=bridges-%j.out
 set -euo pipefail
 # Submit from the repository root: sbatch slurm/bridges2.sbatch
-# Add -A ACCOUNT if you belong to more than one allocation (list them with: projects).
+# Add -A <ACCOUNT> if you belong to more than one allocation (list them with: projects).
 
 # ---- Edit these for your site; see docs/systems.md ----
-PYTHON_MODULE="<python-module>"                 # find with: module spider python
-WORKSHOP_ENV="<project-storage>/ow-env"         # venv created in docs/systems.md
-export HF_HOME="<project-storage>/hf-cache"     # staged model location
+PYTHON_MODULE="<PYTHON_MODULE>"                 # find with: module spider python
+WORKSHOP_ENV="<PROJECT_STORAGE>/ow-env"         # venv created in docs/systems.md
+export HF_HOME="<PROJECT_STORAGE>/hf-cache"     # staged model location
 # --------------------------------------------------------
 if [[ "$PYTHON_MODULE$WORKSHOP_ENV$HF_HOME" == *"<"* ]]; then
   echo "Edit the placeholder paths at the top of slurm/bridges2.sbatch first." >&2

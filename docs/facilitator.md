@@ -15,7 +15,7 @@ Program lead: define objectives and audience, own the workshop repository, coord
 - [ ] Prepare captured results and a no-GPU walkthrough for queue or access delays. Run a rehearsal with a second facilitator.
 - [ ] Confirm support coverage, accessibility, communication, registration capacity and cleanup.
 
-## Technical walkthrough for Pavan
+## Technical walkthrough for the technical lead
 
 Show the precise participant journey: sign-in and account selection; scheduler request; environment activation; model availability; generation; two benchmark runs; evaluation; and exit. Provide repository links, exact commands, observed results, outstanding issues and a proposed fix/owner for each. Show evidence from both systems if both will be offered.
 
@@ -37,7 +37,7 @@ Workload: `Qwen/Qwen2.5-1.5B-Instruct`, 3 prompts × 3 repeats per run, 1 GPU. R
 | `peak_gpu_memory_gb` | 3.10 (~8% of 40 GB) | 3.10 (~8% of 40 GB) |
 | Queue wait | Interactive: 3 s. Batch 24907282: ~15h45m | Batch: ~4h54m. `ai` interactive 22313904: cancelled after 7 min without starting |
 | Billing weight (`sacct` AllocTRES) | `billing=2000` interactive, `billing=1000` batch | `billing=1` |
-| Allocation after tests | `bhht-delta-gpu`: 94 of 100 h | `cis260907-gpu`: 98.6 of 100 SU (`tra250005-ai`: 250 SU unused) |
+| Allocation after tests | Delta GPU allocation: 94 of 100 h | Anvil GPU allocation: 98.6 of 100 SU (Anvil AI allocation: 250 SU unused) |
 
 For planning:
 
@@ -51,8 +51,8 @@ For planning:
 
 | Date | Resource/partition | Account approved | GPU | Environment | Model staged | Job and exercises tested | Issues/owner |
 |---|---|---|---|---|---|---|---|
-| 2026-12-03 | Delta `gpuA100x4-interactive` (confirmed Delta, not DeltaAI) | `bhht-delta-gpu` | A100-SXM4-40GB | `python/3.13.5-gcc13.3.1`, torch 2.15.0+cu132, transformers 4.57.6 (matches `requirements.txt`) | Project storage `hf-cache`, 2.9 GB, offline load OK | 24906790: benchmarks at 64 and 128 tokens, bf16, and sampling completed (36 records) | Batch 24907282 failed on a stray `<` in `WORKSHOP_ENV`. Fixed in `slurm/delta.sbatch` but not yet re-run. Owner: Pavan |
-| 2026-12-03 | Anvil `gpu` | `cis260907-gpu` | A100-SXM4-40GB | `python/3.9.5`, torch 2.8.0+cu128, transformers 4.57.6 (torch differs from `requirements.txt`) | Project storage `hf-cache`, 2.9 GB, offline load OK | 22542420: benchmarks at 64 and 128 tokens, bf16, and summary completed (27 records) | Needs Anvil-specific pins or a newer Python module. current venv is in my home dir. Need to change it before going live; `gpu-debug` interactive not yet tested. Owner: Pavan |
+| 2026-12-03 | Delta `gpuA100x4-interactive` (confirmed Delta, not DeltaAI) | Delta GPU allocation | A100-SXM4-40GB | `python/3.13.5-gcc13.3.1`, torch 2.15.0+cu132, transformers 4.57.6 (earlier pin; `requirements.txt` now pins torch 2.8.0, not yet re-run on Delta) | Project storage `hf-cache`, 2.9 GB, offline load OK | 24906790: benchmarks at 64 and 128 tokens, bf16, and sampling completed (36 records) | Batch 24907282 failed on a stray `<` in `WORKSHOP_ENV`. Fixed in `slurm/delta.sbatch` but not yet re-run. Owner: technical lead |
+| 2026-12-03 | Anvil `gpu` | Anvil GPU allocation | A100-SXM4-40GB | `python/3.9.5`, torch 2.8.0+cu128, transformers 4.57.6 (matches `requirements.txt`) | Project storage `hf-cache`, 2.9 GB, offline load OK | 22542420: benchmarks at 64 and 128 tokens, bf16, and summary completed (27 records) | `requirements.txt` now uses these Anvil-validated pins for all sites. The validated venv was in a home directory; move it to project storage before going live. `gpu-debug` interactive not yet tested. Owner: technical lead |
 | Pending | Bridges-2 | | | | | | Not tested. |
 
 Not yet verified on any system: `scripts/run_inference.py`, the evaluation step by a participant, exit and cleanup, and access for an ordinary participant account (all tests used our allocations).

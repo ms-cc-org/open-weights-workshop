@@ -10,6 +10,7 @@ Replace every value in `<ANGLE_BRACKETS>` with your own, and remove the brackets
 | `<ACCOUNT>` | The GPU allocation that pays for the job, e.g. `abcd-delta-gpu` | `accounts` (step 1) |
 | `<PROJECT>` | The four-letter project code at the start of `<ACCOUNT>`, e.g. `abcd` | Same as above |
 | `<LOGIN_NODE>` | The login node you landed on, e.g. `dt-login04` | `hostname` (step 1) |
+| `<PYTHON_MODULE>` | The site Python module. Validated: `python/3.13.5-gcc13.3.1` | `module spider python` (step 3) |
 
 **Where am I?** Every step says whether it runs on the **login node** (where `ssh` puts you; no GPU, has internet) or a **compute node** (has a GPU, usually no internet). Your prompt shows which: compute nodes have names like `gpua012`.
 
@@ -36,7 +37,7 @@ Use the one that exists (the steps below use `/projects`). `PS` is a shortcut na
 export PS=/projects/<PROJECT>/$USER/open-weights
 mkdir -p "$PS"
 cd "$PS"
-git clone https://github.com/ms-cc-org/open-weights-workshop.git
+git clone -b technical-validation https://github.com/ms-cc-org/open-weights-workshop.git   # development branch, until merged into main
 cd open-weights-workshop
 ```
 
@@ -63,7 +64,8 @@ A *module* is a site-provided piece of software; a *venv* (virtual environment) 
 
 ```bash
 module purge
-module load python/3.13.5-gcc13.3.1     # validated; see `module spider python` for others (needs Python >= 3.10)
+module spider python                    # lists Python versions
+module load <PYTHON_MODULE>             # validated: python/3.13.5-gcc13.3.1
 which python; python --version          # must be the module's python, not one under conda
 python -m venv "$PS/ow-env"
 source "$PS/ow-env/bin/activate"        # your prompt now starts with (ow-env)
@@ -72,7 +74,7 @@ python -m pip install -r requirements.txt
 python -c 'import torch, transformers; print(torch.__version__, torch.version.cuda, torch.cuda.get_arch_list(), transformers.__version__)'
 ```
 
-**You should see** a list that contains `sm_80` (the A100 architecture), for example `2.15.0+cu132 13.2 [..., 'sm_80', ...] 4.57.6`. If `sm_80` is missing, stop and see [troubleshooting](troubleshooting.md).
+**You should see** a list that contains `sm_80` (the A100 architecture), for example `2.8.0+cu128 12.8 [..., 'sm_80', ...] 4.57.6`. If `sm_80` is missing, stop and see [troubleshooting](troubleshooting.md).
 
 The site module `pytorch-conda` is a fallback only if the pip-installed torch does not work on the A100s.
 
@@ -109,12 +111,12 @@ srun --account=<ACCOUNT> --partition=gpuA100x4-interactive --nodes=1 --ntasks=1 
 When the prompt shows a compute node name, set up the session again (a new shell starts clean):
 
 ```bash
-hostname; nvidia-smi                    # GPU name, and "CUDA Version" must be >= 13.2 for this torch
+hostname; nvidia-smi                    # GPU name, and "CUDA Version" must be >= 12.8 for this torch
 export PS=/projects/<PROJECT>/$USER/open-weights
 cd "$PS/open-weights-workshop"
-module purge; module load python/3.13.5-gcc13.3.1
+module purge; module load <PYTHON_MODULE>
 source "$PS/ow-env/bin/activate"
-export HF_HOME="$PS/hf-cache" HF_HUB_OFFLINE=1
+export HF_HOME="$PS/hf-cache" HF_HUB_OFFLINE=1   # or the shared HF_HOME your facilitator gave you
 python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0))'
 ```
 
@@ -141,7 +143,7 @@ A batch job runs unattended and keeps going if you disconnect. Its output goes t
 Open `slurm/delta.sbatch` in an editor (`nano slurm/delta.sbatch`; save with `Ctrl-o`, Enter, exit with `Ctrl-x`) and set the three lines between the `Edit these` markers:
 
 ```bash
-PYTHON_MODULE="python/3.13.5-gcc13.3.1"
+PYTHON_MODULE="<PYTHON_MODULE>"
 WORKSHOP_ENV="/projects/<PROJECT>/<NCSA_USERNAME>/open-weights/ow-env"
 export HF_HOME="/projects/<PROJECT>/<NCSA_USERNAME>/open-weights/hf-cache"
 ```
@@ -174,7 +176,7 @@ In any new terminal, before running anything:
 conda deactivate 2>/dev/null            # only if the prompt shows (base)
 export PS=/projects/<PROJECT>/$USER/open-weights
 cd "$PS/open-weights-workshop"
-module load python/3.13.5-gcc13.3.1
+module load <PYTHON_MODULE>
 source "$PS/ow-env/bin/activate"
 export HF_HOME="$PS/hf-cache"
 ls "$PS"                                # ow-env and hf-cache should both be there

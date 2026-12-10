@@ -10,12 +10,12 @@
 #SBATCH --output=anvil-%j.out
 set -euo pipefail
 # Resources match validated job 22542420 (2026-12-03, A100-40GB, 1m34s wall).
-# Submit from repository root: sbatch -A cis260907-gpu slurm/anvil.sbatch
+# Submit from repository root: sbatch -A <GPU_ACCOUNT> slurm/anvil.sbatch
 
-# ---- Edit these for your site; see docs/systems.md ----
-PYTHON_MODULE="python/3.9.5"                    # Anvil site Python; find with: module spider python
-WORKSHOP_ENV="/home/x-pnara/open-weights-workshop/ow-env"   # venv built on Anvil (not a copy of Delta's)
-export HF_HOME="/anvil/projects/x-cis260907/hf-cache"  # staged model location
+# ---- Edit these for your site; see docs/setup-anvil.md step 5 ----
+PYTHON_MODULE="<PYTHON_MODULE>"                # validated: python/3.9.5; find with: module spider python
+WORKSHOP_ENV="/anvil/projects/x-<ALLOCATION>/x-<ACCESS_USERNAME>/open-weights/ow-env"      # venv built on Anvil (not a copy of Delta's)
+export HF_HOME="/anvil/projects/x-<ALLOCATION>/x-<ACCESS_USERNAME>/open-weights/hf-cache"  # staged model location
 # --------------------------------------------------------
 if [[ "$PYTHON_MODULE$WORKSHOP_ENV$HF_HOME" == *"<"* ]]; then
   echo "Edit the placeholder paths at the top of slurm/anvil.sbatch first." >&2
