@@ -26,8 +26,7 @@ def main():
     load_seconds = time.perf_counter() - start
     gen_kwargs = generation_kwargs(args, tokenizer)
 
-    # Warm-up: one short, untimed generation so one-time GPU setup costs
-    # are not counted in the first prompt's speed.
+    # Warm-up: one short, untimed generation so one-time GPU setup costs are not counted in the first prompt's speed.
     warmup = inputs_for(tokenizer, rows[0]["prompt"], args.device)
     with torch.inference_mode():
         model.generate(**warmup, **{**gen_kwargs, "max_new_tokens": 8})

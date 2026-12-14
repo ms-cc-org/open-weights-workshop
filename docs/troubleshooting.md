@@ -37,6 +37,10 @@
 
 **Why can't the model download itself?** Compute nodes usually have no internet, so the model is downloaded in advance and `HF_HUB_OFFLINE=1` makes that explicit.
 
-**Can I use my own data?** Not sensitive or restricted data in this workshop. The model runs locally, so your prompts don't go to a company, but site policies and data agreements still apply.
+**Can I use my own data?** Not sensitive or restricted data in this workshop. The model runs on a GPU in your own job, so your prompts don't go to a company. That is a main advantage of open weights for confidential research, but the workshop setup isn't approved for sensitive data, and site policies and data agreements still apply.
+
+**Why is this model so much weaker than ChatGPT?** Size. 1.5 billion parameters at 2 bytes each is about 3 GB, which fits easily on one GPU. A 70B open model needs about 140 GB in 16-bit, so several A100s, and leading commercial models are believed to be much larger again. That is why they run as hosted services.
+
+**Why does Qwen say "You are Qwen, created by Alibaba Cloud"?** Its chat template adds that system prompt when you don't give one. Run `run_inference.py --show-steps` to see the exact text the model receives.
 
 **Is faster better?** No. Speed, output quality and factual accuracy are separate measures. That's why the evaluation rubric exists.

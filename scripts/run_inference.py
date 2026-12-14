@@ -66,18 +66,45 @@ def generation_kwargs(args, tokenizer):
     return kwargs
 
 
+def show_steps(tokenizer, model, prompt, inputs, temperature):
+    #Print what the model actually receives and its choices for the first new token.
+    text = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+    print(" 1. Text sent to the model (your prompt wrapped in the chat template) ")
+    print(text)
+    ids = inputs["input_ids"][0].tolist()
+    print(f" 2. The same text as token IDs: {len(ids)} tokens ")
+    print(ids, "\n")
+    with torch.inference_mode():
+        logits = model(**inputs).logits[0, -1].float()
+    probs, scaled = torch.softmax(logits, -1), torch.softmax(logits / temperature, -1)
+    top = torch.topk(probs, 5)
+    print(" 3. Top 5 candidates for the next token ")
+    print(f"{'token':<16}{'id':>8}{'probability':>14}{f'at temperature {temperature}':>26}")
+    for p, i in zip(top.values.tolist(), top.indices.tolist()):
+        print(f"{tokenizer.decode([i])!r:<16}{i:>8}{p:>14.1%}{scaled[i].item():>26.1%}")
+    print("Greedy decoding always takes the top token; sampling (--do-sample) draws one at random by\n"
+          "these probabilities. The model repeats this one token at a time to build the answer below.\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     add_common_args(parser)
     parser.add_argument("--prompt", required=True)
+    parser.add_argument("--show-steps", action="store_true",
+                        help="print the templated prompt, its tokens and the top next-token candidates")
     args = parser.parse_args()
     torch.manual_seed(args.seed)
     tokenizer, model = load(args.model, args.dtype, args.device)
     inputs = inputs_for(tokenizer, args.prompt, args.device)
+    if args.show_steps:
+        show_steps(tokenizer, model, args.prompt, inputs, args.temperature)
     with torch.inference_mode():
         output = model.generate(**inputs, **generation_kwargs(args, tokenizer))
     print(f"Model: {args.model}\nDevice: {device_name(args.device)}\ndtype: {str(model.dtype).removeprefix('torch.')}\n")
-    print(tokenizer.decode(output[0, inputs["input_ids"].shape[-1]:], skip_special_tokens=True))
+    new_tokens = output[0, inputs["input_ids"].shape[-1]:]
+    print(tokenizer.decode(new_tokens, skip_special_tokens=True))
+    if args.show_steps:
+        print(f"\n 4. The model generated {len(new_tokens)} new tokens, decoded back into the text above ")
 
 
 if __name__ == "__main__":
